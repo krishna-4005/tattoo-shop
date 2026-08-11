@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEVILMIGHTCRYYY | Tattoo Studio</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-card: #121212;
+            --text-main: #e6e6e6;
+            --text-muted: #888888;
+            --accent-red: #8b0000;
+            --font-serif: 'Cinzel', serif;
+            --font-sans: 'Montserrat', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            mix-blend-mode: difference;
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-weight: 700;
+            letter-spacing: 2px;
+            font-size: 1.2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-red);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #000;
+        }
+
+        .hero-img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.8;
+            filter: grayscale(50%) contrast(120%);
+        }
+
+        .hero-title-center {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 5vw, 4.5rem);
+    font-weight: 700;
+    letter-spacing: 12px;
+    color: #ffffff;
+    text-transform: uppercase;
+    white-space: nowrap;
+    z-index: 10;
+    
+    /* Sleek backdrop box for high contrast and readability */
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 20px 40px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.9);
+    text-shadow: 0 0 15px rgba(0, 0, 0, 0.9);
+}
+
+        .hero-cta {
+            position: absolute;
+            bottom: 10%;
+            left: 10%;
+            z-index: 2;
+        }
+
+        .hero-cta p {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--text-main);
+            padding-bottom: 5px;
+        }
+
+        /* About Section */
+        .about {
+            min-height: 100vh;
+            padding: 100px 10%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            background-color: var(--bg-card);
+            box-shadow: inset 0 0 100px rgba(0,0,0,0.9);
+        }
+
+        .about-img-container {
+            width: 100%;
+            max-width: 450px;
+            justify-self: center;
+            overflow: hidden;
+            border: 1px solid #222;
+        }
+
+        .about-img-container img {
+            width: 100%;
+            display: block;
+            filter: grayscale(100%);
+            transition: transform 0.5s ease;
+        }
+
+        .about-img-container:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-content h2 {
+            font-family: var(--font-serif);
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            letter-spacing: 6px;
+            margin-bottom: 15px;
+        }
+
+        .phonetic {
+            font-family: var(--font-sans);
+            font-style: italic;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        .about-content p {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: #ccc;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        /* Ticker Marquee */
+        .marquee-container {
+            width: 100%;
+            overflow: hidden;
+            background-color: #000;
+            padding: 25px 0;
+            border-top: 1px solid #222;
+            border-bottom: 1px solid #222;
+        }
+
+        .marquee-content {
+            display: flex;
+            white-space: nowrap;
+            animation: marquee 25s linear infinite;
+        }
+
+        .marquee-content span {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            margin-right: 40px;
+            text-transform: uppercase;
+            color: #777;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Gallery Grid */
+        .gallery {
+            padding: 100px 5%;
+            background-color: var(--bg-dark);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            background: #151515;
+            border: 1px solid #222;
+        }
+
+        .gallery-item.tall {
+            grid-row: span 2;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%);
+            display: block;
+            transition: filter 0.5s, transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            filter: grayscale(0%);
+            transform: scale(1.03);
+        }
+
+        .overlay-text {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            letter-spacing: 4px;
+            color: #fff;
+            mix-blend-mode: difference;
+            pointer-events: none;
+        }
+
+        .overlay-text.vertical {
+            writing-mode: vertical-rl;
+            text-orientation: upright;
+            top: 50%;
+            left: 20px;
+            transform: translateY(-50%);
+        }
+
+        /* Booking / Banner Section */
+        .booking-banner {
+            padding: 120px 20px;
+            text-align: center;
+            background: linear-gradient(180deg, #0a0a0a 0%, #1a0303 50%, #0a0a0a 100%);
+            border-top: 1px solid #300;
+        }
+
+        .booking-banner h2 {
+            font-family: var(--font-serif);
+            font-size: clamp(1.8rem, 4vw, 3.5rem);
+            letter-spacing: 8px;
+            color: #e6e6e6;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .booking-banner p {
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 60px 10% 30px;
+            background-color: #050505;
+            border-top: 1px solid #1a1a1a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .footer-info {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 1000px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            letter-spacing: 1.5px;
+        }
+
+        .footer-info div {
+            line-height: 1.8;
+        }
+
+        .footer-bottom {
+            font-family: var(--font-serif);
+            letter-spacing: 3px;
+            color: #444;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .about {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-item.tall {
+                grid-row: span 1;
+            }
+
+            .footer-info {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .hero-title-vertical {
+                letter-spacing: 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">DMC</div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <img src="image1.jpg" alt="Studio background" class="hero-img">
+        <div class="hero-title-center">DEVIL MIGHT CRYYY</div>
+        <div class="hero-cta">
+            <p>GET INKED.</p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-img-container reveal-item">
+            <img src="image2.jpg" alt="Tattoo detail artwork">
+        </div>
+        <div class="about-content reveal-item">
+            <h2>DEVILMIGHTCRYYY</h2>
+            <div class="phonetic">[ /'dɛv.əl maɪt kɹaɪ/ ]</div>
+            <p>Place where the pain of beauty will make even the devil cry. Your pain is our canvas. Your spirit, our muse. Go beyond a tattoo. Get a story written in fire and soul.</p>
+        </div>
+    </section>
+
+    <!-- Infinite Scroll Marquee -->
+    <div class="marquee-container">
+        <div class="marquee-content">
+            <span>Every line is a trace. Every trace is a choice.</span>
+            <span>Every line is a trace. Every trace is a choice.</span>
+            <span>Every line is a trace. Every trace is a choice.</span>
+            <span>Every line is a trace. Every trace is a choice.</span>
+        </div>
+    </div>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="gallery-grid">
+            <div class="gallery-item reveal-item">
+                <img src="image3.jpg" alt="Studio Workspace">
+            </div>
+            <div class="gallery-item reveal-item">
+                <img src="image4.jpg" alt="Back Tattoo">
+                <div class="overlay-text">HIM</div>
+            </div>
+            <div class="gallery-item reveal-item">
+                <img src="image5.jpg" alt="Ankle Tattoo">
+            </div>
+            <div class="gallery-item tall reveal-item">
+                <img src="image6.jpg" alt="Tattoo Artist">
+                <div class="overlay-text vertical">TATTOOER</div>
+            </div>
+            <div class="gallery-item reveal-item">
+                <img src="image7.jpg" alt="Angel Wing Design">
+                <div class="overlay-text">HER</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Banner -->
+    <section class="booking-banner" id="contact">
+        <h2 class="reveal-item">SIGN A CONTRACT FOR A SESSION</h2>
+        <p class="reveal-item">Every footprint is part of something bigger. Ready to make the next one.</p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-info">
+            <div>
+                <p>MON - FRI: 10 AM - 11 PM</p>
+                <p>+099 (99) - 999 - 99 - 99</p>
+            </div>
+            <div>
+                <p>Kyiv, Kontraktova Square, 69</p>
+                <p>iwasborninamerika@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            DMC &copy; 2025. ALL RIGHTS RESERVED.
+        </div>
+    </footer>
+
+    <!-- GSAP Scroll Animations -->
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero Image Scale effect on Scroll
+        gsap.to(".hero-img", {
+            scrollTrigger: {
+                trigger: ".hero",
+                start: "top top",
+                end: "bottom top",
+                scrub: true
+            },
+            scale: 1.1,
+            opacity: 0.1
+        });
+
+        // Fade in and translate elements on scroll
+        const revealElements = document.querySelectorAll(".reveal-item");
+        
+        revealElements.forEach((el) => {
+            gsap.fromTo(el, 
+                { 
+                    opacity: 0, 
+                    y: 50 
+                },
+                {
+                    opacity: 1,
+                    y: 0,
+                    duration: 1,
+                    ease: "power3.out",
+                    scrollTrigger: {
+                        trigger: el,
+                        start: "top 85%",
+                        toggleActions: "play none none reverse"
+                    }
+                }
+            );
+        });
+    </script>
+</body>
+</html>
